@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn</title>
+     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f3f2ef;
+            color: #000000e6;
+        }
+
+        .navbar {
+            background: #fff;
+            border-bottom: 1px solid #e9e5df;
+            padding: 12px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.15);
+        }
+
+        .nav-container {
+            max-width: 1128px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0a66c2;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .nav-item:hover {
+            background: #f3f2ef;
+        }
+
+        .nav-item.active {
+            color: #0a66c2;
+            font-weight: 600;
+        }
+
+        .main-container {
+            max-width: 1128px;
+            margin: 80px auto 0;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 24px;
+            padding: 24px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            border: 1px solid #e9e5df;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .auth-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .btn {
+            background: #0a66c2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #004182;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #0a66c2;
+            border: 1px solid #0a66c2;
+        }
+
+        .btn-secondary:hover {
+            background: #0a66c2;
+            color: white;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #0a66c2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .user-info h3 {
+            margin-bottom: 4px;
+        }
+
+        .user-info .job-title {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .post-form {
+            border-bottom: 1px solid #e9e5df;
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+        }
+
+        .post-form textarea {
+            border: none;
+            resize: none;
+            outline: none;
+            font-size: 16px;
+            width: 100%;
+            min-height: 80px;
+        }
+
+        .post {
+            border-bottom: 1px solid #e9e5df;
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+        }
+
+        .post:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .post-content {
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: none;
+            background: none;
+            color: #666;
+        }
+
+        .post-action:hover {
+            background: #f3f2ef;
+        }
+
+        .post-action.liked {
+            color: #0a66c2;
+        }
+
+        .sidebar-section {
+            margin-bottom: 16px;
+        }
+
+        .sidebar-section h4 {
+            margin-bottom: 12px;
+            color: #000000e6;
+        }
+
+        .user-suggestion {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9e5df;
+        }
+
+        .user-suggestion:last-child {
+            border-bottom: none;
+        }
+
+        .small-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #0a66c2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .error {
+            color: #d11124;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .success {
+            color: #057642;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .time-ago {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .connection-request {
+            padding: 12px;
+            border: 1px solid #e9e5df;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .connection-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .connection-actions .btn {
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Enhanced Profile Styles */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .profile-banner {
+            height: 200px;
+            background: linear-gradient(135deg, #0a66c2, #004182);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            margin: -20px -20px 0 -20px;
+        }
+
+        .profile-main {
+            position: relative;
+            padding-top: 60px;
+        }
+
+        .profile-avatar {
+            width: 152px;
+            height: 152px;
+            border-radius: 50%;
+            background: #0a66c2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 48px;
+            position: absolute;
+            top: -76px;
+            left: 24px;
+            border: 4px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .profile-info {
+            margin-left: 200px;
+            padding-top: 20px;
+        }
+
+        .profile-name {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #000000e6;
+        }
+
+        .profile-headline {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .profile-location {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .profile-section {
+            background: #fff;
+            border-radius: 8px;
+            border: 1px solid #e9e5df;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #000000e6;
+        }
+
+        .edit-btn {
+            background: none;
+            border: 1px solid #666;
+            color: #666;
+            padding: 8px 16px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .edit-btn:hover {
+            background: #666;
+            color: white;
+        }
+
+        .about-text {
+            line-height: 1.6;
+            color: #000000e6;
+            font-size: 16px;
+        }
+
+        .experience-item, .education-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #e9e5df;
+        }
+
+        .experience-item:last-child, .education-item:last-child {
+            border-bottom: none;
+        }
+
+        .experience-logo, .education-logo {
+            width: 48px;
+            height: 48px;
+            background: #f3f2ef;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .experience-details, .education-details {
+            flex: 1;
+        }
+
+        .experience-title, .education-degree {
+            font-size: 16px;
+            font-weight: 600;
+            color: #000000e6;
+            margin-bottom: 4px;
+        }
+
+        .experience-company, .education-school {
+            font-size: 16px;
+            color: #000000e6;
+            margin-bottom: 4px;
+        }
+
+        .experience-duration, .education-duration {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .experience-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+        }
+
+        .contact-icon {
+            width: 24px;
+            height: 24px;
+            color: #666;
+        }
+
+        .profile-form-container {
+            background: #fff;
+            border-radius: 8px;
+            border: 1px solid #e9e5df;
+            padding: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e9e5df;
+        }
+
+        .btn-cancel {
+            background: none;
+            color: #666;
+            border: 1px solid #666;
+        }
+
+        .btn-cancel:hover {
+            background: #666;
+            color: white;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 24px;
+            margin: 16px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 20px;
+            font-weight: 600;
+            color: #0a66c2;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+
+            .profile-info {
+                margin-left: 0;
+                text-align: center;
+            }
+
+            .profile-avatar {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin: 0 auto 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LinkedIn</div>
+            <div class="nav-menu hidden" id="navMenu">
+                <div class="nav-item active" data-page="feed">Home</div>
+                <div class="nav-item" data-page="profile">My Profile</div>
+                <div class="nav-item" data-page="network">My Network</div>
+                <div class="nav-item" id="logoutBtn">Logout</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Authentication Pages -->
+    <div id="authPage" class="auth-container">
+        <div class="card">
+            <div id="loginForm">
+                <h2>Sign In</h2>
+                <form id="loginFormEl" novalidate>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn">Sign In</button>
+                    <div id="loginError" class="error hidden"></div>
+                </form>
+                <p style="margin-top: 16px;">
+                    Don't have an account?
+                    <a href="#" id="showRegister" style="color: #0a66c2;">Sign up</a>
+                </p>
+            </div>
+
+            <div id="registerForm" class="hidden">
+                <h2>Join miniLinkedIn</h2>
+                <form id="registerFormEl" novalidate>
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="regFirstName">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" id="regLastName">
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="regUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="regEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="regPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>confirm Password</label>
+                        <input type="password" id="conPassword" required>
+                    </div>
+                    <button type="submit" class="btn">Join now</button>
+                    <div id="registerError" class="error hidden"></div>
+                    <div id="registerSuccess" class="success hidden"></div>
+                </form>
+                <p style="margin-top: 16px;">
+                    Already have an account?
+                    <a href="#" id="showLogin" style="color: #0a66c2;">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <div class="main-container">
+            <!-- Left Sidebar -->
+            <aside>
+                <div class="card">
+                    <div class="profile-header">
+                        <div class="avatar" id="userAvatar">U</div>
+                        <div class="user-info">
+                            <h3 id="userName">User Name</h3>
+                            <div class="job-title" id="userJobTitle">Job Title</div>
+                        </div>
+                    </div>
+                    <div id="userStats">
+                        <div>Connections: <span id="connectionCount">0</span></div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main>
+                <!-- Feed Page -->
+                <div id="feedPage">
+                    <div class="card">
+                        <div class="post-form">
+                            <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+                            <div style="margin-top: 12px;">
+                                <button class="btn" id="sharePostBtn">Post</button>
+                            </div>
+                        </div>
+                        <div id="postsContainer"></div>
+                    </div>
+                </div>
+
+                <!-- Profile Page -->
+                 <div id="profilePage" class="hidden">
+                    <div class="profile-container">
+                        <!-- Profile View -->
+                        <div id="profileView">
+                            <!-- Main Profile Card -->
+                            <div class="card" style="padding: 0; overflow: hidden;">
+                                <div class="profile-banner"></div>
+                                <div class="profile-main">
+                                    <div class="profile-avatar" id="profileAvatar">U</div>
+                                    <div class="profile-info">
+                                        <h1 class="profile-name" id="profileDisplayName">User Name</h1>
+                                        <div class="profile-headline" id="profileDisplayHeadline">Professional Title</div>
+                                        <div class="profile-location" id="profileDisplayLocation">Location</div>
+                                        <div class="profile-actions">
+                                            <button class="btn" id="editProfileBtn">Edit Profile</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- About Section -->
+                            <div class="profile-section">
+                                <div class="section-header">
+                                    <h2 class="section-title">About</h2>
+                                </div>
+                                <div class="about-text" id="profileDisplayBio">
+                                    Add information about yourself to help others get to know you better.
+                                </div>
+                            </div>
+
+                            <!-- Experience Section -->
+                            <div class="profile-section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Experience</h2>
+                                </div>
+                                <div id="experienceList">
+                                    <div class="experience-item">
+                                        <div class="experience-logo">💼</div>
+                                        <div class="experience-details">
+                                            <div class="experience-title" id="profileDisplayJobTitle">Add your job title</div>
+                                            <div class="experience-company" id="profileDisplayCompany">Add your company</div>
+                                            <div class="experience-duration">Present</div>
+                                            <div class="experience-description">Describe your role and achievements...</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Contact Info Section -->
+                            <div class="profile-section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Contact Info</h2>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-item">
+                                        <div class="contact-icon">📧</div>
+                                        <div>
+                                            <div style="font-weight: 600;">Email</div>
+                                            <div id="profileDisplayEmail">your.email@example.com</div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <div class="contact-icon">📱</div>
+                                        <div>
+                                            <div style="font-weight: 600;">Phone</div>
+                                            <div id="profileDisplayPhone">Add phone number</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Profile Edit Form -->
+                        <div id="profileEditForm" class="hidden">
+                            <div class="profile-form-container">
+                                <h2 style="margin-bottom: 24px;">Edit Profile</h2>
+                                <form id="profileForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>First Name</label>
+                                            <input type="text" id="profileFirstName">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Last Name</label>
+                                            <input type="text" id="profileLastName">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Profession</label>
+                                        <input type="text" id="profileJobTitle" placeholder="e.g. Software Engineer at Tech Company">
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Company</label>
+                                            <input type="text" id="profileCompany">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Location</label>
+                                            <input type="text" id="profileLocation" placeholder="e.g. San Francisco, CA">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Bio</label>
+                                        <textarea id="profileBio" rows="6" placeholder="Write a brief description about yourself, your experience, and what you're passionate about..."></textarea>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Email</label>
+                                            <input type="email" id="profileEmail">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Phone</label>
+                                            <input type="tel" id="profilePhone" placeholder="+1 (555) 123-4567">
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-cancel" id="cancelEditBtn">Cancel</button>
+                                        <button type="submit" class="btn">Save Changes</button>
+                                    </div>
+
+                                    <div id="profileSuccess" class="success hidden"></div>
+                                    <div id="profileError" class="error hidden"></div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Network Page -->
+                <div id="networkPage" class="hidden">
+                    <div class="card">
+                        <h2>Connection Requests</h2>
+                        <div id="connectionRequests"></div>
+                    </div>
+                    <div class="card">
+                        <h2>My Connections</h2>
+                        <div id="myConnections"></div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside>
+                <div class="card">
+                    <div class="sidebar-section">
+                        <h4>People you may know</h4>
+                        <div id="userSuggestions"></div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        class JWTTokenManager {
+            constructor() {
+                this.accessToken = null;
+                this.refreshToken = null;
+                this.refreshTokenTimeout = null;
+                this.isRefreshing = false;
+                this.failedQueue = [];
+            }
+
+            setTokens(accessToken, refreshToken) {
+                this.accessToken = accessToken;
+                this.refreshToken = refreshToken;
+
+                // Store refresh token securely
+                if (refreshToken) {
+                    // In a real app, consider using httpOnly cookies for refresh token
+                    localStorage.setItem('refresh_token', refreshToken);
+                }
+
+                // Schedule automatic refresh
+                this.scheduleTokenRefresh();
+            }
+
+            getAccessToken() {
+                return this.accessToken;
+            }
+
+            getRefreshToken() {
+                return this.refreshToken || localStorage.getItem('refresh_token');
+            }
+
+            clearTokens() {
+                this.accessToken = null;
+                this.refreshToken = null;
+                localStorage.removeItem('refresh_token');
+
+                if (this.refreshTokenTimeout) {
+                    clearTimeout(this.refreshTokenTimeout);
+                    this.refreshTokenTimeout = null;
+                }
+            }
+
+            scheduleTokenRefresh() {
+                if (!this.accessToken) return;
+
+                try {
+                    // Decode JWT to get expiration time
+                    const payload = JSON.parse(atob(this.accessToken.split('.')[1]));
+                    const expiresAt = payload.exp * 1000; // Convert to milliseconds
+                    const now = Date.now();
+
+                    // Refresh token 2 minutes before expiration
+                    const refreshTime = expiresAt - now - (2 * 60 * 1000);
+
+                    if (refreshTime > 0) {
+                        this.refreshTokenTimeout = setTimeout(() => {
+                            this.refreshAccessToken();
+                        }, refreshTime);
+                    } else {
+                        // Token is already expired or will expire soon
+                        this.refreshAccessToken();
+                    }
+                } catch (error) {
+                    console.error('Error scheduling token refresh:', error);
+                }
+            }
+
+            async refreshAccessToken() {
+                if (this.isRefreshing) {
+                    // If already refreshing, return a promise that resolves when refresh is complete
+                    return new Promise((resolve, reject) => {
+                        this.failedQueue.push({ resolve, reject });
+                    });
+                }
+
+                this.isRefreshing = true;
+                const refreshToken = this.getRefreshToken();
+
+                if (!refreshToken) {
+                    this.processQueue(null, new Error('No refresh token available'));
+                    return Promise.reject(new Error('No refresh token available'));
+                }
+
+                try {
+                    const response = await fetch(`api/auth/token/refresh/`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ refresh: refreshToken })
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        this.setTokens(data.access, refreshToken);
+                        this.processQueue(data.access, null);
+                        return data.access;
+                    } else {
+                        throw new Error('Token refresh failed');
+                    }
+                } catch (error) {
+                    console.error('Token refresh failed:', error);
+                    this.clearTokens();
+                    this.processQueue(null, error);
+
+                    // Redirect to login
+                    if (app) {
+                        app.handleAuthError();
+                    }
+
+                    throw error;
+                } finally {
+                    this.isRefreshing = false;
+                }
+            }
+
+            processQueue(token, error) {
+                this.failedQueue.forEach(({ resolve, reject }) => {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(token);
+                    }
+                });
+
+                this.failedQueue = [];
+            }
+
+            async makeAuthenticatedRequest(url, options = {}) {
+                const token = this.getAccessToken();
+
+                if (!token) {
+                    throw new Error('No access token available');
+                }
+
+                const config = {
+                    ...options,
+                    headers: {
+                        ...options.headers,
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                };
+
+                try {
+                    const response = await fetch(url, config);
+
+                    if (response.status === 401) {
+                        // Token might be expired, try to refresh
+                        try {
+                            await this.refreshAccessToken();
+                            // Retry the request with new token
+                            config.headers['Authorization'] = `Bearer ${this.getAccessToken()}`;
+                            return await fetch(url, config);
+                        } catch (refreshError) {
+                            throw new Error('Authentication failed');
+                        }
+                    }
+
+                    return response;
+                } catch (error) {
+                    console.error('Authenticated request failed:', error);
+                    throw error;
+                }
+            }
+        }
+
+        class LinkedInApp {
+            constructor() {
+                this.currentUser = null;
+                this.currentPage = localStorage.getItem('current_page') || 'feed';
+                this.tokenManager = new JWTTokenManager();
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.checkAuthStatus();
+            }
+
+            setupEventListeners() {
+                // Navigation
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        if (e.target.id === 'logoutBtn') {
+                            this.logout();
+                        } else {
+                            this.showPage(e.target.dataset.page);
+                        }
+                    });
+                });
+
+                // Auth forms
+                document.getElementById('loginFormEl').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.login();
+                });
+
+                document.getElementById('registerFormEl').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.register();
+                });
+
+                document.getElementById('showRegister').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showRegisterForm();
+                });
+
+                document.getElementById('showLogin').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showLoginForm();
+                });
+
+                // Post creation
+                document.getElementById('sharePostBtn').addEventListener('click', () => {
+                    this.createPost();
+                });
+
+
+                 document.getElementById('profileForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.updateProfile();
+                });
+
+                // Profile edit buttons
+                document.getElementById('editProfileBtn').addEventListener('click', () => {
+                    this.toggleEditMode(true);
+                });
+
+                document.getElementById('cancelEditBtn').addEventListener('click', () => {
+                    this.toggleEditMode(false);
+                });
+            }
+
+            async checkAuthStatus() {
+                const refreshToken = this.tokenManager.getRefreshToken();
+
+                if (!refreshToken) {
+                    this.showAuthPage();
+                    return;
+                }
+
+                try {
+                    // Try to refresh token and get user data
+                    await this.tokenManager.refreshAccessToken();
+                    const response = await this.tokenManager.makeAuthenticatedRequest(`api/auth/user/`);
+
+                    if (response.ok) {
+                        this.currentUser = await response.json();
+                        this.showMainApp();
+                        this.showPage(this.currentPage);
+                    } else {
+                        this.handleAuthError();
+                    }
+                } catch (error) {
+                    console.error('Auth check failed:', error);
+                    this.handleAuthError();
+                }
+            }
+
+            handleAuthError() {
+                this.tokenManager.clearTokens();
+                this.currentUser = null;
+                this.showAuthPage();
+            }
+
+            showAuthPage() {
+                document.getElementById('authPage').classList.remove('hidden');
+                document.getElementById('mainApp').classList.add('hidden');
+                document.getElementById('navMenu').classList.add('hidden');
+            }
+
+            showMainApp() {
+                document.getElementById('authPage').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                document.getElementById('navMenu').classList.remove('hidden');
+                this.updateUserInfo();
+                this.loadFeed();
+                this.loadUserSuggestions();
+                this.loadMyConnections();
+            }
+
+            showLoginForm() {
+                document.getElementById('loginForm').classList.remove('hidden');
+                document.getElementById('registerForm').classList.add('hidden');
+            }
+
+            showRegisterForm() {
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('registerForm').classList.remove('hidden');
+            }
+
+            async login() {
+                const email = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value;
+                const errorEl = document.getElementById('loginError');
+                const submitBtn = document.querySelector('#loginFormEl button[type="submit"]');
+
+                submitBtn.classList.add('loading');
+                errorEl.classList.add('hidden');
+
+                try {
+                    const response = await fetch(`api/auth/login/`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ email, password })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        this.tokenManager.setTokens(data.access, data.refresh);
+                        this.currentUser = data.user;
+                        this.showMainApp();
+                    } else {
+                        errorEl.textContent = data.error || data.detail || 'Login failed';
+                        errorEl.classList.remove('hidden');
+                    }
+                } catch (error) {
+                    console.error('Login error:', error);
+                    errorEl.textContent = 'Network error occurred';
+                    errorEl.classList.remove('hidden');
+                } finally {
+                    submitBtn.classList.remove('loading');
+                }
+            }
+
+            async register() {
+                const formData = {
+                    username: document.getElementById('regUsername').value,
+                    email: document.getElementById('regEmail').value,
+                    password: document.getElementById('regPassword').value,
+                    password_confirm: document.getElementById('conPassword').value,
+                    first_name: document.getElementById('regFirstName').value,
+                    last_name: document.getElementById('regLastName').value,
+                };
+
+                const errorEl = document.getElementById('registerError');
+                const successEl = document.getElementById('registerSuccess');
+                const submitBtn = document.querySelector('#registerFormEl button[type="submit"]');
+
+                submitBtn.classList.add('loading');
+                errorEl.classList.add('hidden');
+                successEl.classList.add('hidden');
+
+                try {
+                    const response = await fetch(`api/auth/register/`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        successEl.textContent = 'Registration successful! Please login.';
+                        successEl.classList.remove('hidden');
+                        setTimeout(() => this.showLoginForm(), 2000);
+                    } else {
+                        const errorMessage = typeof data === 'object'
+                            ? Object.values(data).flat().join(', ')
+                            : data.error || 'Registration failed';
+                        errorEl.textContent = errorMessage;
+                        errorEl.classList.remove('hidden');
+                    }
+                } catch (error) {
+                    console.error('Registration error:', error);
+                    errorEl.textContent = 'Network error occurred';
+                    errorEl.classList.remove('hidden');
+                } finally {
+                    submitBtn.classList.remove('loading');
+                }
+            }
+
+            async logout() {
+                try {
+                    const refreshToken = this.tokenManager.getRefreshToken();
+                    if (refreshToken) {
+                        await fetch(`api/auth/logout/`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({ refresh: refreshToken })
+                        });
+                    }
+                } catch (error) {
+                    console.error('Logout error:', error);
+                }
+
+                this.tokenManager.clearTokens();
+                this.currentUser = null;
+                localStorage.setItem('current_page', 'feed');
+                this.showAuthPage();
+            }
+
+            showPage(page) {
+                // Update navigation
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelector(`[data-page="${page}"]`).classList.add('active');
+
+                // Show/hide pages
+                document.querySelectorAll('#feedPage, #profilePage, #networkPage').forEach(p => {
+                    p.classList.add('hidden');
+                });
+                document.getElementById(`${page}Page`).classList.remove('hidden');
+
+                this.currentPage = page;
+                localStorage.setItem('current_page', page);
+                console.log(page)
+                // Load page-specific data
+                if (page === 'profile') {
+                    this.loadProfile();
+                    this.toggleEditMode(false);
+                } else if (page === 'network') {
+                    this.loadConnectionRequests();
+                    this.loadMyConnections();
+                } else if (page === 'feed') {
+                    this.loadFeed();
+                }
+            }
+
+            toggleEditMode(editMode) {
+                this.isEditMode = editMode;
+                const profileView = document.getElementById('profileView');
+                const profileEditForm = document.getElementById('profileEditForm');
+
+                if (editMode) {
+                    profileView.classList.add('hidden');
+                    profileEditForm.classList.remove('hidden');
+                    this.populateEditForm();
+                } else {
+                    profileView.classList.remove('hidden');
+                    profileEditForm.classList.add('hidden');
+                    // Clear any error/success messages
+                    document.getElementById('profileSuccess').classList.add('hidden');
+                    document.getElementById('profileError').classList.add('hidden');
+                }
+            }
+
+            populateEditForm() {
+                if (!this.currentUser) return;
+
+                document.getElementById('profileFirstName').value = this.currentUser.first_name || '';
+                document.getElementById('profileLastName').value = this.currentUser.last_name || '';
+                document.getElementById('profileJobTitle').value = this.currentUser.profile.job_title || '';
+                document.getElementById('profileCompany').value = this.currentUser.profile.company || '';
+                document.getElementById('profileLocation').value = this.currentUser.profile.location || '';
+                document.getElementById('profileBio').value = this.currentUser.profile.bio || '';
+                document.getElementById('profileEmail').value = this.currentUser.email || '';
+                document.getElementById('profilePhone').value = this.currentUser.profile.phone || '';
+            }
+
+
+
+             updateUserInfo() {
+                if (!this.currentUser) return;
+
+                // Update sidebar
+                const avatar = document.getElementById('userAvatar');
+                const name = document.getElementById('userName');
+                const jobTitle = document.getElementById('userJobTitle');
+
+                avatar.textContent = this.getInitials(this.currentUser.first_name, this.currentUser.last_name);
+                name.textContent = `${this.currentUser.first_name} ${this.currentUser.last_name}`;
+                jobTitle.textContent = this.currentUser.profile.job_title || 'Professional';
+
+                // Update profile page
+                this.updateProfileDisplay();
+            }
+
+            updateProfileDisplay() {
+                if (!this.currentUser) return;
+
+                const profileAvatar = document.getElementById('profileAvatar');
+                const profileDisplayName = document.getElementById('profileDisplayName');
+                const profileDisplayHeadline = document.getElementById('profileDisplayHeadline');
+                const profileDisplayLocation = document.getElementById('profileDisplayLocation');
+                const profileDisplayBio = document.getElementById('profileDisplayBio');
+                const profileDisplayJobTitle = document.getElementById('profileDisplayJobTitle');
+                const profileDisplayCompany = document.getElementById('profileDisplayCompany');
+                const profileDisplayEmail = document.getElementById('profileDisplayEmail');
+                const profileDisplayPhone = document.getElementById('profileDisplayPhone');
+
+                profileAvatar.textContent = this.getInitials(this.currentUser.first_name, this.currentUser.last_name);
+                profileDisplayName.textContent = `${this.currentUser.first_name} ${this.currentUser.last_name}`;
+                profileDisplayHeadline.textContent = this.currentUser.profile.job_title || 'Add your professional headline';
+                profileDisplayLocation.textContent = this.currentUser.profile.location || 'Add your location';
+                profileDisplayBio.textContent = this.currentUser.profile.bio || 'Add information about yourself to help others get to know you better.';
+                profileDisplayJobTitle.textContent = this.currentUser.profile.job_title || 'Add your job title';
+                profileDisplayCompany.textContent = this.currentUser.profile.company || 'Add your company';
+                profileDisplayEmail.textContent = this.currentUser.email || 'Add your email';
+                profileDisplayPhone.textContent = this.currentUser.profile.phone || 'Add phone number';
+            }
+
+
+
+            getInitials(firstName, lastName) {
+                const first = firstName ? firstName[0].toUpperCase() : '';
+                const last = lastName ? lastName[0].toUpperCase() : '';
+                return first + last || 'U';
+            }
+
+            async loadFeed() {
+                try {
+                    const response = await this.tokenManager.makeAuthenticatedRequest(`api/posts/`);
+
+                    if (response.ok) {
+                        const posts = await response.json();
+                        this.renderPosts(posts.results);
+                    }
+                } catch (error) {
+                    console.error('Failed to load feed:', error);
+                    if (error.message === 'Authentication failed') {
+                        this.handleAuthError();
+                    }
+                }
+            }
+
+            renderPosts(posts) {
+                const container = document.getElementById('postsContainer');
+                container.innerHTML = '';
+
+                posts.forEach(post => {
+                    const postEl = document.createElement('div');
+                    postEl.className = 'post';
+                    postEl.innerHTML = `
+                        <div class="post-header">
+                            <div class="avatar">${this.getInitials(post.author.first_name, post.author.last_name)}</div>
+                            <div>
+                                <div class="user-info">
+                                    <strong>${post.author.first_name} ${post.author.last_name}</strong>
+                                    <div class="job-title">${post.author.profile.job_title || 'Professional'}</div>
+                                </div>
+                                <div class="time-ago">${this.formatDate(post.created_at)}</div>
+                            </div>
+                        </div>
+                        <div class="post-content">${post.content}</div>
+                        <div class="post-actions">
+                            <button class="post-action ${post.is_liked ? 'liked' : ''}" onclick="app.toggleLike(${post.id})">
+                                👍 Like (${post.likes_count})
+                            </button>
+                            <button class="post-action" onclick="app.showComments(${post.id})">
+                                💬 Comment (${post.comments_count})
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(postEl);
+                });
+            }
+
+            async createPost() {
+                const content = document.getElementById('postContent').value.trim();
+                if (!content) return;
+
+                const submitBtn = document.getElementById('sharePostBtn');
+                submitBtn.classList.add('loading');
+
+                try {
+                    const response = await this.tokenManager.makeAuthenticatedRequest(`api/posts/`, {
+                        method: 'POST',
+                        body: JSON.stringify({ content })
+                    });
+
+                    if (response.ok) {
+                        document.getElementById('postContent').value = '';
+                        this.loadFeed();
+                    }
+                } catch (error) {
+                    console.error('Failed to create post:', error);
+                    if (error.message === 'Authentication failed') {
+                        this.handleAuthError();
+                    }
+                } finally {
+                    submitBtn.classList.remove('loading');
+                }
+            }
+
+            async toggleLike(postId) {
+                try {
+                    const response = await this.tokenManager.makeAuthenticatedRequest(`api/posts/${postId}/like/`, {
+                        method: 'POST'
+                    });
+
+                    if (response.ok) {
+                        this.loadFeed();
+                    }
+                } catch (error) {
+                    console.error('Failed to toggle like:', error);
+                    if (error.message === 'Authentication failed') {
+                        this.handleAuthError();
+                    }
+                }
+            }
+
+            async loadProfile() {
+                if (!this.currentUser) return;
+                this.updateProfileDisplay();
+            }
+
+            async updateProfile() {
+                const formData = {
+                    first_name: document.getElementById('profileFirstName').value,
+                    last_name: document.getElementById('profileLastName').value,
+                    email: document.getElementById('profileEmail').value,
+                    profile: {
+                        job_title: document.getElementById('profileJobTitle').value,
+                        company: document.getElementById('profileCompany').value,
+                        location: document.getElementById('profileLocation').value,
+                        bio: document.getElementById('profileBio').value,
+                        phone: document.getElementById('profilePhone').value,
+                    }
+                };
+
+                const submitBtn = document.querySelector('#profileForm button[type="submit"]');
+                const successEl = document.getElementById('profileSuccess');
+                const errorEl = document.getElementById('profileError');
+
+                submitBtn.classList.add('loading');
+                successEl.classList.add('hidden');
+                errorEl.classList.add('hidden');
+
+                try {
+                    const response = await this.tokenManager.makeAuthenticatedRequest(`api/users/${this.currentUser.id}/`, {
+                        method: 'PATCH',
+                        body: JSON.stringify(formData)
+                    });
+
+                    if (response.ok) {
+                        this.currentUser = await response.json();
+                        this.updateUserInfo();
+                        successEl.textContent = 'Profile updated successfully!';
+                        successEl.classList.remove('hidden');
+
+                        // Switch back to view mode after successful update
+                        setTimeout(() => {
+                            this.toggleEditMode(false);
+                        }, 1500);
+                    } else {
+                        const errorData = await response.json();
+                        const errorMessage = typeof errorData === 'object'
+                            ? Object.values(errorData).flat().join(', ')
+                            : errorData.error || 'Failed to update profile';
+                        errorEl.textContent = errorMessage;
+                        errorEl.classList.remove('hidden');
+                    }
+                } catch (error) {
+                    console.error('Failed to update profile:', error);
+                    errorEl.textContent = 'Network error occurred';
+                    errorEl.classList.remove('hidden');
+                    if (error.message === 'Authentication failed') {
+                        this.handleAuthError();
+                    }
+                } finally {
+                    submitBtn.classList.remove('loading');
+                }
+            }
+
+            editSection(section) {
+                // For now, just switch to edit mode - in a real app you might have section-specific editing
+                this.toggleEditMode(true);
+
+                // You could add section-specific focus here
+                switch(section) {
+                    case 'about':
+                        document.getElementById('profileBio').focus();
+                        break;
+                    case 'experience':
+                        document.getElementById('profileJobTitle').focus();
+                        break;
+                    case 'contact':
+                        document.getElementById('profileEmail').focus();
+                        break;
+                }
+            }
+
+            async loadUserSuggestions() {
+                try {
+                    const response = await this.tokenManager.makeAuthenticatedRequest(`api/users/`);
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        const users = data.results
+                        console.log(users)
+                        const suggestions = users.filter(user => user.id !== this.currentUser.id).slice(0, 5);
+                        this.renderUserSuggestions(suggestions);
+                    }
+                } catch (error) {
+                    console.error('Failed to load user suggestions:', error);
+                    if (error.message === 'Authentication failed') {
+                        this.handleAuthError();
+                    }
+                }
+            }
+
+            renderUserSuggestions(users) {
+                const container = document.getElementById('userSuggestions');
+                container.innerHTML = '';
+
+                users.forEach(user => {
+                    const userEl = document.createElement('div');
+                    userEl.className = 'user-suggestion';
+                    userEl.innerHTML = `
+                        <div class="small-avatar">${this.getInitials(user.first_name, user.last_name)}</div>
+                        <div style="flex: 1;">
+                            <div><strong>${user.first_name} ${user.last_name}</strong></div>
+                            <div class="job-title">${user.profile.job_title || 'Professional'}</div>
+                        </div>
+                        <button class="btn btn-secondary" onclick="app.sendConnectionRequest(${user.id})" style="padding: 4px 8px; font-size: 12px;">
+                        connect
+                        </button>
+                    `;
+                    container.appendChild(userEl);
+                });
+            }
+
+            async sendConnectionRequest(userId) {
+                try {
+                    const response = await this.tokenManager.makeAuthenticatedRequest(`api/connections/send/${userId}/`, {
+                        method: 'POST'
+                    });
+
+                    if (response.ok) {
+                        alert('Connection request sent!');
+                        this.loadUserSuggestions();
+
+                    }
+                } catch (error) {
+                    console.error('Failed to send connection request:', error);
+                    if (error.message === 'Authentication failed') {
+                        this.handleAuthError();
+                    }
+                }
+            }
+
+            async loadConnectionRequests() {
+                try {
+                    const response = await this.tokenManager.makeAuthenticatedRequest(`api/connections/requests/`);
+
+                    if (response.ok) {
+                        const requests = await response.json();
+                        this.renderConnectionRequests(requests);
+                    }
+                } catch (error) {
+                    console.error('Failed to load connection requests:', error);
+                    if (error.message === 'Authentication failed') {
+                        this.handleAuthError();
+                    }
+                }
+            }
+
+            renderConnectionRequests(requests) {
+                const container = document.getElementById('connectionRequests');
+                container.innerHTML = '';
+
+                if (requests.length === 0) {
+                    container.innerHTML = '<p>No pending connection requests.</p>';
+                    return;
+                }
+
+                requests.forEach(request => {
+                    const requestEl = document.createElement('div');
+                    requestEl.className = 'connection-request';
+                    requestEl.innerHTML = `
+                        <div class="profile-header">
+                            <div class="small-avatar">${this.getInitials(request.from_user.first_name, request.from_user.last_name)}</div>
+                            <div>
+                                <strong>${request.from_user.first_name} ${request.from_user.last_name}</strong>
+                                <div class="job-title">${request.from_user.job_title || 'Professional'}</div>
+                            </div>
+                        </div>
+                        <div class="connection-actions">
+                            <button class="btn" onclick="app.respondToConnection(${request.id}, 'accept')">Accept</button>
+                            <button class="btn btn-secondary" onclick="app.respondToConnection(${request.id}, 'decline')">Decline</button>
+                        </div>
+                    `;
+                    container.appendChild(requestEl);
+                });
+            }
+
+            async respondToConnection(connectionId, action) {
+                try {
+                    const response = await this.tokenManager.makeAuthenticatedRequest(`api/connections/respond/${connectionId}/`, {
+                        method: 'POST',
+                        body: JSON.stringify({ action })
+                    });
+
+                    if (response.ok) {
+                        this.loadConnectionRequests();
+                        this.loadMyConnections();
+                    }
+                } catch (error) {
+                    console.error('Failed to respond to connection:', error);
+                    if (error.message === 'Authentication failed') {
+                        this.handleAuthError();
+                    }
+                }
+            }
+
+            async loadMyConnections() {
+                try {
+                    const response = await this.tokenManager.makeAuthenticatedRequest(`api/connections/my/`);
+
+                    if (response.ok) {
+                        const connections = await response.json();
+                        this.renderMyConnections(connections);
+                        document.getElementById('connectionCount').textContent = connections.length;
+                    }
+                } catch (error) {
+                    console.error('Failed to load connections:', error);
+                    if (error.message === 'Authentication failed') {
+                        this.handleAuthError();
+                    }
+                }
+            }
+
+            renderMyConnections(connections) {
+                const container = document.getElementById('myConnections');
+                container.innerHTML = '';
+
+                if (connections.length === 0) {
+                    container.innerHTML = '<p>No connections yet.</p>';
+                    return;
+                }
+
+                connections.forEach(connection => {
+                    const otherUser = connection.from_user.id === this.currentUser.id
+                        ? connection.to_user
+                        : connection.from_user;
+
+                    const connectionEl = document.createElement('div');
+                    connectionEl.className = 'user-suggestion';
+                    connectionEl.innerHTML = `
+                        <div class="small-avatar">${this.getInitials(otherUser.first_name, otherUser.last_name)}</div>
+                        <div style="flex: 1;">
+                            <div><strong>${otherUser.first_name} ${otherUser.last_name}</strong></div>
+                            <div class="job-title">${otherUser.profile.job_title || 'Professional'}</div>
+                        </div>
+                    `;
+                    container.appendChild(connectionEl);
+                });
+            }
+
+            formatDate(dateString) {
+                const date = new Date(dateString);
+                const now = new Date();
+                const diffMs = now - date;
+                const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+                const diffDays = Math.floor(diffHours / 24);
+
+                if (diffHours < 1) return 'Just now';
+                if (diffHours < 24) return `${diffHours}h ago`;
+                if (diffDays < 7) return `${diffDays}d ago`;
+                return date.toLocaleDateString();
+            }
+
+            showComments(postId) {
+                alert('Comments feature coming soon!');
+            }
+        }
+       document.addEventListener('DOMContentLoaded', () => {
+            const app = new LinkedInApp();
+            window.app = new LinkedInApp();
+            });
+    </script>
+</body>
+</html>
